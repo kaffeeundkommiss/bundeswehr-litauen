@@ -5,6 +5,10 @@
    (#id der h2), auf dem Handy über das Teilen-Menü des Systems. Ohne Zwischenablage
    zeigt ein Fenster die Adresse zum Kopieren an.
 
+   Überschriften mit data-lt="aus" bleiben ohne Knopf (z. B. Schrittanzeige einer Karte,
+   deren Text sich beim Abspielen ändert). Mit data-lt="schritt" verweist der Knopf auf den
+   gerade angezeigten Kartenschritt (#sN in der Adresse, wie karte.js der Luchmann-Seite).
+
    Nur der Link, kein Bild-Export. Optik wie teilen.js der Monitore, mit den
    Farbvariablen aus basis.css. Wird als letztes Skript der Seite geladen (defer),
    damit einklappbare Abschnitte schon aufgebaut sind. */
@@ -22,9 +26,18 @@
     "@media print{.lt-leiste{display:none}}";
 
   function slug(text) {
-    return "abschnitt-" + text.toLowerCase()
+    var basis = "abschnitt-" + text.toLowerCase()
       .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
-      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+/, "").slice(0, 40).replace(/-+$/, "");
+    // Gleich lautende Überschriften: -2, -3 … anhängen, damit jede id eindeutig ist
+    var id = basis, n = 2;
+    while (document.getElementById(id)) id = basis + "-" + n++;
+    return id;
+  }
+
+  function hashLesen() {
+    try { return decodeURIComponent(location.hash.slice(1)); }
+    catch (e) { return location.hash.slice(1); }
   }
 
   function link(id) {
@@ -63,20 +76,30 @@
     var main = h2.closest("main");
     if (!main || h2.closest(".einleitung, nav")) return;
     var name = (h2.textContent || "").replace(/\s+/g, " ").trim();
-    if (!name || /^weiter(lesen)?$/i.test(name) || h2.id === "weiter") return;
+    if (h2.getAttribute("data-lt") === "aus") return;
+    var schritt = h2.getAttribute("data-lt") === "schritt";
+    if (!schritt && (!name || /^weiter(lesen)?$/i.test(name) || h2.id === "weiter")) return;
     var own = h2.parentElement && h2.parentElement.tagName === "SUMMARY"
       ? h2.parentElement.parentElement : (h2.closest("section, details, article") || main);
     if (!main.contains(own)) own = main;
     if (!h2.id) h2.id = slug(name);
     var id = h2.id;
+    // Kartenschritt: Name und Sprungmarke erst beim Klick lesen, weil sie sich ändern
+    function aktuell() {
+      if (!schritt) return { id: id, name: name };
+      return {
+        id: /^#s\d+$/.test(location.hash) ? location.hash.slice(1) : "s1",
+        name: (h2.textContent || "").replace(/\s+/g, " ").trim()
+      };
+    }
 
     var b = document.createElement("button");
     b.type = "button";
     b.className = "lt-knopf";
     b.textContent = "Link kopieren";
-    b.title = "Link zu „" + name + "“ kopieren";
+    b.title = schritt ? "Link zum angezeigten Kartenschritt kopieren" : "Link zu „" + name + "“ kopieren";
     b.setAttribute("aria-label", b.title);
-    b.addEventListener("click", function () { kopieren(b, id, name); });
+    b.addEventListener("click", function () { var a = aktuell(); kopieren(b, a.id, a.name); });
     var leiste = document.createElement("div");
     leiste.className = "lt-leiste";
     leiste.appendChild(b);
@@ -115,7 +138,7 @@
     var alle = document.querySelectorAll("main h2");
     for (var i = 0; i < alle.length; i++) ausstatten(alle[i], alle[i + 1] || null);
     // Erst hier vergebene ids: Sprung nachholen
-    var id = decodeURIComponent(location.hash.slice(1));
+    var id = hashLesen();
     var z = id && document.getElementById(id);
     if (z && /^abschnitt-/.test(id)) {
       var d = z.closest("details");
