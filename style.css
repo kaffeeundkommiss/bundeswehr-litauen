@@ -1,9 +1,9 @@
-/* Gestaltung: Grundsystem Kaffee und Kommiss (basis.css: Schriften, Leiste, Fuß), Bereichsnote Sicherheitspolitik: Tropentarndruck und Oliv. */
+/* Gestaltung: Grundsystem Kaffee und Kommiss (basis.css: Schriften, Leiste, Fuß), Bereichsnote Sicherheitspolitik: Multitarndruck (eigene Nachzeichnung) und Oliv. */
 :root{
   --bg:#F3F0E8; --paper:#FFFDF8; --ink:#23211C; --mute:#625B4E; --line:#DAD2C2;
   --akzent:#4C5233; --akzent-ink:#F4EEE2; --link:#6E5034; --braun:#6E5034; --hellbraun:#B39672;
   --hinweis:#6E5034; --hinweis-bg:#EEE0C4;
-  --head-bg:#CBB18C; --head-ink:#2C281F; --head-mute:#5C4F3C; --schild:rgba(250,245,235,.95); --tarn-dimm:transparent;
+  --head-bg:#B3A47C; --head-ink:#2C281F; --head-mute:#5C4F3C; --schild:rgba(250,245,235,.95); --tarn-dimm:transparent;
   --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
   --titel:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
@@ -31,7 +31,7 @@ a{color:var(--link)}
 h1{margin:0;font:700 clamp(30px,5vw,40px)/1.02 var(--titel);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
 h2{display:inline-block;margin:0 0 14px;background:var(--akzent);color:var(--akzent-ink);font:700 15px/1.2 var(--titel);text-transform:uppercase;letter-spacing:.1em;padding:5px 12px 4px}
 
-header.top{background:linear-gradient(var(--tarn-dimm),var(--tarn-dimm)),var(--head-bg) url("tarn.svg") repeat;color:var(--head-ink);border-bottom:4px solid var(--akzent)}
+header.top{background:linear-gradient(var(--tarn-dimm),var(--tarn-dimm)),var(--head-bg) url("multitarn.svg") repeat;color:var(--head-ink);border-bottom:4px solid var(--akzent)}
 header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:26px;padding-bottom:26px}
 .marke{display:flex;align-items:center;gap:12px;background:var(--schild);padding:10px 16px 10px 12px;border:1px solid var(--line)}
 .marke .logo{flex:none;width:44px;height:44px;fill:var(--akzent);stroke:var(--akzent);stroke-width:1.5;stroke-linejoin:round}
