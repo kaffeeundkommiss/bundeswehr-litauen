@@ -61,7 +61,7 @@ main{max-width:var(--max);margin:0 auto;padding:28px 16px 8px;display:flex;flex-
 sup.q{font-size:11px;font-weight:600;line-height:0;vertical-align:super;white-space:nowrap;margin-left:1px;color:var(--akzent)}
 sup.q a{color:var(--akzent);text-decoration:none;padding:6px 1px}
 sup.q a:hover,sup.q a:focus-visible{text-decoration:underline}
-sup.q .marke-einzel{font-size:11px;padding-left:2px}
+sup.q .marke-einzel{font-size:11px;padding-left:2px;white-space:normal} /* darf auf schmalen Handys umbrechen */
 
 .zeitleiste{list-style:none;margin:0;padding:0}
 .zeitleiste li{display:grid;grid-template-columns:132px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
