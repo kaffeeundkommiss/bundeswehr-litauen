@@ -433,9 +433,11 @@
     alleAktualisieren();
     klappen.aktualisieren = alleAktualisieren;
 
-    // Sprungmarken: vor dem Springen aufklappen
+    // Sprungmarken: vor dem Springen aufklappen. Fehlerhaft kodierte Marken (z. B. „%E“)
+    // werfen in decodeURIComponent einen Fehler; dann die Marke unverändert verwenden.
+    function marke(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }
     function zuHash() {
-      var id = decodeURIComponent(location.hash.slice(1));
+      var id = marke(location.hash.slice(1));
       var ziel = id && document.getElementById(id);
       if (!ziel) return;
       // Ziel kann im Inhalt oder die Überschrift eines zugeklappten Abschnitts sein (Inhaltsverzeichnis)
@@ -448,7 +450,7 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[href^="#"]');
       if (!a || e.defaultPrevented) return;
-      var ziel = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+      var ziel = document.getElementById(marke(a.getAttribute('href').slice(1)));
       if (ziel) aufklappenFuer(ziel);
     });
     window.addEventListener('hashchange', zuHash);
