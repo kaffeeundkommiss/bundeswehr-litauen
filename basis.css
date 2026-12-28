@@ -39,10 +39,18 @@
 .kk-kurz{display:none}
 @media (max-width:520px){ .kk-lang{display:none} .kk-kurz{display:inline} .kk-bereiche{gap:12px} }
 @media (max-width:360px){ .kk-haus span{display:none} }
-/* Desktop ab 641 px: Leiste etwa ein Drittel größer (Jan, 28.12.2026; Startwerte zum Anpassen). Handy bleibt unverändert. */
+/* Leiste bleibt beim Scrollen oben stehen (Jan, 28.12.2026). --kk-leiste-h ist ihre Höhe; eigene fixierte Elemente
+   setzen top:calc(var(--kk-leiste-h,0px) + …), Sprungziele bekommen über scroll-padding-top Abstand zur Leiste. */
+:root{--kk-leiste-h:46px}
+@media (min-width:641px){:root{--kk-leiste-h:58px}}
+html{scroll-padding-top:calc(var(--kk-leiste-h) + 8px)}
+.kk-leiste{position:sticky;top:0;z-index:60}
+@media print{.kk-leiste{position:static}}
+/* Desktop ab 641 px: Leiste etwa ein Drittel größer und über die volle Fensterbreite, Marke ganz links, Bereiche und Lupe ganz rechts
+   (Jan, 28.12.2026; Startwerte zum Anpassen). Handy bleibt unverändert. */
 @media (min-width:641px){
   .kk-leiste{font-size:17px}
-  .kk-leiste .kk-in{padding-top:8px;padding-bottom:8px;gap:16px}
+  .kk-leiste .kk-in{max-width:none;padding:8px max(24px,env(safe-area-inset-right,0px)) 8px max(24px,env(safe-area-inset-left,0px));gap:16px}
   .kk-haus{gap:10px;min-height:42px}
   .kk-haus img{width:29px;height:29px}
   .kk-bereiche{gap:20px}
